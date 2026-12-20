@@ -2,6 +2,21 @@
 
 MapHero welcomes participation and contributions from everyone. Please read [`MapHero iOS Developer Guide`](https://maplibre.org/maplibre-native/docs/book/ios/index.html) to get started.
 
+## MapHero 1.4.0
+
+- Live Tracking sources. A style source `{"type": "live", "project": "<project id>"}` is filled with the
+  project's positions and kept moving: a snapshot, then a stream of updates, drawn as an ordinary GeoJSON
+  source, so any circle or symbol layer can style it. Every feature carries `status` (`active` when it was
+  heard from in the last 5 minutes, otherwise `inactive`) and, when speed is reported, `moving`. Style
+  changes (day/night) keep the source and do not reload it or move the camera. The stream pauses in the
+  background and catches up on return.
+- `MHLiveTracking` sets how positions are read: the map's API key by default (it needs the "Read
+  locations" Live Tracking permission), or a short-lived viewing token (`viewingToken`, or
+  `tokenProvider` to fetch one when it is needed or refused). `errorHandler` reports a refused project
+  once. `MHMapView.liveSources` lists the live sources and adds or removes them at run time.
+- Style requests send `X-MapHero-Style-Capabilities: live`, so the server returns live sources as they
+  are. Older SDKs do not send it and get styles whose live sources are empty GeoJSON.
+
 ## 6.21.1
 
 - Include static XCFramework in GitHub release.
