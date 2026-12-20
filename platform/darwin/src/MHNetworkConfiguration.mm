@@ -161,6 +161,12 @@ NSString * const kMHDownloadPerformanceEvent = @"mobile.performance_trace";
         if (!headers[@"X-MapHero-Client"]) {
             headers[@"X-MapHero-Client"] = @"ios";
         }
+        // This SDK draws Live Tracking sources itself (MHLiveTracking.mm), so it asks for styles with them
+        // as they are. Without it a MapHero server sends the form older SDKs understand. Only style
+        // endpoints read it; every other request ignores it.
+        if (!headers[@"X-MapHero-Style-Capabilities"]) {
+            headers[@"X-MapHero-Style-Capabilities"] = @"live";
+        }
         // Fixed for an installed application. Left out rather than sent empty when there is none:
         // an empty claim is one the server has to consider and refuse, where its absence lets the
         // key's other restrictions decide.

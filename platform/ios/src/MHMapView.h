@@ -9,6 +9,8 @@
 #import "MHStyle.h"
 #import "MHTypes.h"
 
+@class MHLiveSources;
+
 NS_ASSUME_NONNULL_BEGIN
 
 @class MHAnnotationView;
@@ -259,6 +261,12 @@ MH_EXPORT
  to manipulate the style before it has finished loading.
  */
 @property (nonatomic, readonly, nullable) MHStyle *style;
+
+/**
+ The Live Tracking (`"type": "live"`) sources of the current style. They fill themselves from the
+ project's positions; see ``MHLiveTracking`` for the credential they read with.
+ */
+@property (nonatomic, readonly) MHLiveSources *liveSources;
 
 /**
  URL of the style currently displayed in the receiver.

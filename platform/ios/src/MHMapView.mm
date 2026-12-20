@@ -1,3 +1,4 @@
+#import "MHLiveTracking_Private.h"
 #import "MHMapView_Private.h"
 #import "MHMapView+Impl.h"
 
@@ -365,6 +366,7 @@ public:
                           MHAnnotationImageDelegate>
 
 @property (nonatomic) NSMutableArray<NSLayoutConstraint *> *scaleBarConstraints;
+@property (nonatomic, readwrite) MHLiveSources *liveSources;
 @property (nonatomic, readwrite) MHScaleBar *scaleBar;
 @property (nonatomic, readwrite) MHCompassButton *compassView;
 @property (nonatomic) NSMutableArray<NSLayoutConstraint *> *compassViewConstraints;
@@ -671,6 +673,7 @@ public:
 
 - (void)commonInitWithOptions:(MHMapOptions*)mlnMapoptions
 {
+    _liveSources = [[MHLiveSources alloc] initPrivate];
     if (mlnMapoptions == nil)
     {
         mlnMapoptions = [[MHMapOptions alloc] init];
@@ -1003,6 +1006,7 @@ public:
 - (void)dealloc
 {
     MHLogInfo(@"Deallocating MHMapView.");
+    [_liveSources close];
     [_reachability stopNotifier];
 
     [[UIDevice currentDevice] endGeneratingDeviceOrientationNotifications];
@@ -1956,6 +1960,8 @@ public:
 - (void)didEnterBackground:(NSNotification *)notification
 {
     MHAssertIsMainThread();
+    // Live sources stop streaming in the background whatever the rendering does, and resume on return.
+    [self.liveSources pause];
     MHAssert(!self.dormant, @"Should not be dormant heading into background");
     MHLogDebug(@"[%p] dormant=%d", self, self.dormant);
 
@@ -1991,6 +1997,7 @@ public:
 
 - (void)willEnterForeground:(NSNotification *)notification
 {
+    [self.liveSources resume];
     MHLogDebug(@"[%p] dormant=%d", self, self.dormant);
 
     // We're transitioning from Background to Inactive states
@@ -7125,6 +7132,8 @@ static void *windowScreenContext = &windowScreenContext;
     }
 
     self.style = [[MHStyle alloc] initWithRawStyle:&self.mbglMap.getStyle() stylable:self];
+    // Before the delegate, so the GeoJSON source of each live source exists when it runs.
+    [self.liveSources styleDidFinishLoading:self.style];
     if ([self.delegate respondsToSelector:@selector(mapView:didFinishLoadingStyle:)])
     {
         [self.delegate mapView:self didFinishLoadingStyle:self.style];

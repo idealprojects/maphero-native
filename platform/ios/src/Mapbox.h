@@ -40,6 +40,7 @@ FOUNDATION_EXPORT MH_EXPORT const unsigned char MapboxVersionString[];
 #import "MHMapProjection.h"
 #import "MHMapSnapshotter.h"
 #import "MHMapView+IBAdditions.h"
+#import "MHLiveTracking.h"
 #import "MHMapView.h"
 #import "MHMapViewDelegate.h"
 #import "MHMultiPoint.h"
