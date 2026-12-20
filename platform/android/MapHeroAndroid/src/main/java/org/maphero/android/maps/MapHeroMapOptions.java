@@ -38,7 +38,9 @@ public class MapHeroMapOptions implements Parcelable {
 
   private static final int LIGHT_GRAY = 0xFFF0E9E1; // RGB(240, 233, 225))
   private static final float FOUR_DP = 4f;
-  private static final float NINETY_TWO_DP = 92f;
+  // Where the attribution button starts: 4dp margin + the MapHero logo (114.81dp wide) + a 4dp gap.
+  // It was 92dp, sized for MapLibre's 88dp logo, and sat on top of the wider MapHero wordmark.
+  private static final float ATTRIBUTION_LEFT_DP = 123f;
   private static final int UNDEFINED_COLOR = -1;
 
   private CameraPosition cameraPosition;
@@ -274,7 +276,7 @@ public class MapHeroMapOptions implements Parcelable {
         R.styleable.MAPHERO_MapView_MAPHERO_uiAttributionGravity, Gravity.BOTTOM | Gravity.START));
       maplibreMapOptions.attributionMargins(new int[] {
         (int) (typedArray.getDimension(R.styleable.MAPHERO_MapView_MAPHERO_uiAttributionMarginLeft,
-          NINETY_TWO_DP * pxlRatio)),
+          ATTRIBUTION_LEFT_DP * pxlRatio)),
         (int) (typedArray.getDimension(R.styleable.MAPHERO_MapView_MAPHERO_uiAttributionMarginTop,
           FOUR_DP * pxlRatio)),
         (int) (typedArray.getDimension(R.styleable.MAPHERO_MapView_MAPHERO_uiAttributionMarginRight,

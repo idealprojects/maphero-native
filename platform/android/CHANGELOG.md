@@ -1,5 +1,11 @@
 # Changelog MapHero Native for Android
 
+## MapHero 1.3.1
+
+- The map's logo is the MapHero wordmark. 1.3.0 shipped MapLibre's logo artwork under the
+  `maphero_logo_icon` resource name.
+- The attribution button starts at 123dp instead of 92dp, clear of the wider MapHero logo.
+
 ## 12.2.0
 
 ### ✨ Features and improvements
