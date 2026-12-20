@@ -1,5 +1,20 @@
 # Changelog MapHero Native for Android
 
+## MapHero 1.4.0
+
+- Live Tracking sources. A style source `{"type": "live", "project": "<project id>"}` is filled with the
+  project's positions and kept moving: a snapshot, then a stream of updates, drawn as an ordinary
+  `GeoJsonSource`, so any circle or symbol layer can style it. Every feature carries `status` (`active`
+  when it was heard from in the last 5 minutes, otherwise `inactive`) and, when speed is reported, `moving`.
+  Style changes (day/night) keep the source and do not reload it or move the camera. The stream closes when
+  the map stops and catches up when it starts again.
+- `org.maphero.android.live.LiveTracking` sets how positions are read: the API key by default (it needs
+  the "Read locations" Live Tracking permission), or a short-lived viewing token (`setViewingToken`, or
+  `setTokenProvider` to fetch one when it is needed or refused). `setErrorListener` reports a refused
+  project once. `MapHeroMap.getLiveSources()` lists the live sources and adds or removes them at run time.
+- Requests send `X-MapHero-Style-Capabilities: live`, so the server returns live sources as they are. Older
+  SDKs do not send it and get styles whose live sources are empty GeoJSON.
+
 ## MapHero 1.3.1
 
 - The map's logo is the MapHero wordmark. 1.3.0 shipped MapLibre's logo artwork under the

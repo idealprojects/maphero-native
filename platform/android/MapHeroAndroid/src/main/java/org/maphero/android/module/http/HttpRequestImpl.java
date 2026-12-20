@@ -76,7 +76,11 @@ public class HttpRequestImpl implements HttpRequest {
         .url(resourceUrl)
         .tag(resourceUrl.toLowerCase(MapHeroConstants.MAPHERO_LOCALE))
         .addHeader("User-Agent", userAgentString)
-        .addHeader(ApiClientHeaders.HEADER_CLIENT, ApiClientHeaders.CLIENT_ANDROID);
+        .addHeader(ApiClientHeaders.HEADER_CLIENT, ApiClientHeaders.CLIENT_ANDROID)
+        // This SDK draws Live Tracking sources itself (org.maphero.android.live), so it asks for a style
+        // with them as they are. Without it a MapHero server sends the form older SDKs understand. Only
+        // style endpoints read it; every other request ignores it.
+        .addHeader(org.maphero.android.live.LiveStyle.CAPABILITY_HEADER, org.maphero.android.live.LiveStyle.CAPABILITY);
 
       // The credential, in the forward header and the legacy one both. See ApiClientHeaders for
       // why `map-token` cannot simply be dropped: nginx in front of the tile host reads it by name.

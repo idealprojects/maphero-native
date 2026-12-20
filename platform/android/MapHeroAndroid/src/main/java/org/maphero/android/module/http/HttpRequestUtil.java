@@ -69,4 +69,26 @@ public class HttpRequestUtil {
     }
     return s;
   }
+
+  /**
+   * The headers by which MapHero identifies this application -- the SDK, the package name and the
+   * signing certificate -- for requests the SDK makes outside the map renderer (Live Tracking). An API
+   * key restricted to Android apps is checked against them. Claimed, not proven: see ApiClientHeaders.
+   *
+   * @return header name to value; never null
+   */
+  @NonNull
+  public static java.util.Map<String, String> clientIdentityHeaders() {
+    java.util.Map<String, String> headers = new java.util.LinkedHashMap<>();
+    headers.put(ApiClientHeaders.HEADER_CLIENT, ApiClientHeaders.CLIENT_ANDROID);
+    String applicationId = ApiClientHeaders.androidPackage();
+    if (applicationId != null) {
+      headers.put(ApiClientHeaders.HEADER_ANDROID_PACKAGE, applicationId);
+    }
+    String certificate = ApiClientHeaders.androidCertSha256();
+    if (certificate != null) {
+      headers.put(ApiClientHeaders.HEADER_ANDROID_CERT, certificate);
+    }
+    return headers;
+  }
 }

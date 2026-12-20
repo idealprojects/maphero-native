@@ -83,6 +83,7 @@ public final class MapHeroMap {
 
   private boolean debugActive;
   private boolean started;
+  private final org.maphero.android.live.LiveSources liveSources = new org.maphero.android.live.LiveSources();
 
   MapHeroMap(NativeMap map, Transform transform, UiSettings ui, Projection projection,
               OnGesturesManagerInteractionListener listener, CameraChangeDispatcher cameraChangeDispatcher,
@@ -133,6 +134,15 @@ public final class MapHeroMap {
     nativeMapView.setSwapBehaviorFlush(flush);
   }
 
+  /**
+   * The Live Tracking sources of this map's style: what each one shows, and adding or removing one at
+   * runtime. They fill themselves; see {@link org.maphero.android.live.LiveTracking} for the credential.
+   */
+  @NonNull
+  public org.maphero.android.live.LiveSources getLiveSources() {
+    return liveSources;
+  }
+
   void initialise(@NonNull Context context, @NonNull MapHeroMapOptions options) {
     transform.initialise(this, options);
     uiSettings.initialise(context, options);
@@ -177,6 +187,7 @@ public final class MapHeroMap {
   void onStart() {
     started = true;
     locationComponent.onStart();
+    liveSources.onStart();
   }
 
   /**
@@ -185,6 +196,7 @@ public final class MapHeroMap {
   void onStop() {
     started = false;
     locationComponent.onStop();
+    liveSources.onStop();
   }
 
   /**
@@ -221,6 +233,7 @@ public final class MapHeroMap {
    * Called when the hosting Activity/Fragment onDestroy()/onDestroyView() method is called.
    */
   void onDestroy() {
+    liveSources.onDestroy();
     locationComponent.onDestroy();
     if (style != null) {
       style.clear();
@@ -1163,6 +1176,8 @@ public final class MapHeroMap {
     if (style != null) {
       style.onDidFinishLoadingStyle();
       locationComponent.onFinishLoadingStyle();
+      // Before the app's own callbacks, so the GeoJSON source of each live source exists when they run.
+      liveSources.onStyleLoaded(style);
 
       // notify the listener provided with the style setter
       if (styleLoadedCallback != null) {
